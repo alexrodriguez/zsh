@@ -25,9 +25,12 @@ fi
 # ---------- Starship ----------
 export STARSHIP_CONFIG="$ZDOTDIR/starship.toml"
 
+# ---------- EZA ----------
+export EZA_CONFIG_DIR="$HOME/.config/eza"
+
 # ---------- PATH ----------
 # Keep PATH entries unique (nested shells would otherwise prepend duplicates)
 typeset -U path PATH
 
 # Personal binaries/scripts
-export PATH="$HOME/.local/bin:$PATH"
+# export PATH="$HOME/.local/bin:$PATH"

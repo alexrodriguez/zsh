@@ -1,14 +1,17 @@
-# Better ls
-alias ls='eza --icons auto'
+# Base flags: group directories first, show Nerd Font icons, use ISO dates
+alias ls='eza --icons=auto --group-directories-first'
 
-# Detailed listing
-alias ll='eza -lh --icons --git'
+# Everyday views
+alias l='eza -lbF --git --icons=auto --group-directories-first'
+alias ll='eza -la --git --icons=auto --group-directories-first --time-style=long-iso'
+alias la='eza -a --icons=auto --group-directories-first'
 
-# Detailed listing including hidden files
-alias la='eza -lah --icons auto --git'
+# Git-focused views (shows repo status on subdirectories)
+alias lg='eza -la --git --git-repos --icons=auto --group-directories-first'
 
-# Tree view
-alias tree='eza --tree --icons auto'
+# Tree views (ignores .git and build artifacts by default)
+alias lt='eza --tree --level=2 --icons=auto --group-directories-first -I ".git|node_modules|target|build|.gradle"'
+alias lta='eza -la --tree --level=2 --git --icons=auto --group-directories-first -I ".git|node_modules|target|build|.gradle"'
 
 # Reuse ls completions for eza (avoids defining a separate completion function)
 compdef eza=ls
